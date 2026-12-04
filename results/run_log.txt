@@ -1,0 +1,146 @@
+=== Experiment 1: clean baseline ===
+Dataset: breast_cancer
+Dataset: wine
+Dataset: synthetic
+  saved figure: exp1_heatmap.png
+
+Mean macro-F1 averaged over the three datasets:
+scaler         none  minmax  zscore  robust  decimal
+model                                               
+DecisionTree  0.891   0.892   0.892   0.891    0.891
+KNN           0.786   0.921   0.935   0.938    0.863
+LogReg-SGD    0.672   0.914   0.911   0.912    0.875
+MLP           0.717   0.929   0.952   0.952    0.871
+RandomForest  0.948   0.948   0.948   0.949    0.948
+SVM-RBF       0.762   0.944   0.951   0.950    0.910
+
+Friedman test per model:
+       model     chi2  p_holm
+DecisionTree   3.5000  0.9558
+         KNN 201.2875  0.0000
+  LogReg-SGD 140.4908  0.0000
+         MLP 202.8716  0.0000
+RandomForest   2.5000  0.9558
+     SVM-RBF 215.1114  0.0000
+exp1_clean_baseline finished in 131.4 s
+
+=== Experiment 2: outliers ===
+Dataset: breast_cancer
+Dataset: wine
+Dataset: synthetic
+  saved figure: exp2_outlier_curves.png
+  saved figure: exp2_outlier_curves_by_dataset.png
+
+Change in macro-F1 at 10% outliers (mean over datasets):
+scaler         none  minmax  zscore  robust  decimal
+model                                               
+DecisionTree  0.013   0.012   0.012   0.013    0.013
+KNN          -0.001   0.013  -0.003  -0.002    0.063
+LogReg-SGD   -0.258  -0.200  -0.142  -0.147   -0.340
+MLP          -0.134  -0.061  -0.023  -0.012   -0.189
+RandomForest -0.005  -0.005  -0.005  -0.005   -0.005
+SVM-RBF      -0.043  -0.028  -0.036  -0.031   -0.036
+exp2_outliers finished in 662.9 s
+
+=== Experiment 3: distribution shift ===
+Dataset: breast_cancer
+Dataset: wine
+Dataset: synthetic
+  saved figure: exp3_shift_curves.png
+  saved figure: exp3_refit.png
+
+Macro-F1 with train-fitted scalers, location shift of 1 SD (mean over datasets):
+scaler         none  minmax  zscore  robust  decimal
+model                                               
+DecisionTree  0.684   0.685   0.685   0.684    0.684
+KNN           0.604   0.821   0.822   0.800    0.769
+LogReg-SGD    0.531   0.740   0.669   0.651    0.765
+MLP           0.577   0.825   0.783   0.774    0.782
+RandomForest  0.764   0.764   0.764   0.764    0.764
+SVM-RBF       0.604   0.817   0.823   0.794    0.800
+exp3_distribution_shift finished in 387.4 s
+
+=== Experiment 4: gradient-descent convergence ===
+  breast_cancer  clean        none     steps: >20000
+  breast_cancer  clean        minmax   steps: 4691
+  breast_cancer  clean        zscore   steps: 10238
+  breast_cancer  clean        robust   steps: 10326
+  breast_cancer  clean        decimal  steps: 2887
+  breast_cancer  5% outliers  none     steps: >20000
+  breast_cancer  5% outliers  minmax   steps: 1384
+  breast_cancer  5% outliers  zscore   steps: 7847
+  breast_cancer  5% outliers  robust   steps: >20000
+  breast_cancer  5% outliers  decimal  steps: 1393
+  synthetic      clean        none     steps: >20000
+  synthetic      clean        minmax   steps: 6457
+  synthetic      clean        zscore   steps: 1037
+  synthetic      clean        robust   steps: 2012
+  synthetic      clean        decimal  steps: 1792
+  synthetic      5% outliers  none     steps: >20000
+  synthetic      5% outliers  minmax   steps: 1128
+  synthetic      5% outliers  zscore   steps: 140
+  synthetic      5% outliers  robust   steps: 286
+  synthetic      5% outliers  decimal  steps: 1687
+  saved figure: exp4_convergence.png
+exp4_gradient_descent finished in 6.5 s
+
+=== Experiment 5: feature dominance and inlier compression ===
+      dataset  scaler  n_features  effective_features_clean  effective_features_5pct_outliers              largest_feature  largest_feature_share  inlier_compression_median
+breast_cancer    none          30                     1.696                             1.700                   worst area                  0.717                      1.000
+breast_cancer  minmax          30                    24.491                            24.549         worst concave points                  0.082                      0.207
+breast_cancer  zscore          30                    30.000                            24.503            compactness error                  0.033                      0.352
+breast_cancer  robust          30                    24.048                            24.398                   area error                  0.107                      0.966
+breast_cancer decimal          30                    16.705                             9.397               symmetry error                  0.111                      0.100
+         wine    none          13                     1.005                             1.005                      proline                  0.998                      1.000
+         wine  minmax          13                    11.922                             1.977 od280/od315_of_diluted_wines                  0.125                      0.155
+         wine  zscore          13                    13.000                             4.397            alcalinity_of_ash                  0.077                      0.301
+         wine  robust          13                    12.352                            12.382              proanthocyanins                  0.103                      0.988
+         wine decimal          13                     5.374                             1.915         nonflavanoid_phenols                  0.285                      0.100
+    synthetic    none          10                     1.299                             1.305                    x0 (x1e3)                  0.870                      1.000
+    synthetic  minmax          10                     8.354                             6.376                    x4 (x1e0)                  0.160                      0.174
+    synthetic  zscore          10                    10.000                             7.219                    x9 (x1e1)                  0.100                      0.341
+    synthetic  robust          10                     6.656                             6.730                    x0 (x1e3)                  0.239                      0.977
+    synthetic decimal          10                     3.364                             5.249                    x4 (x1e0)                  0.421                      1.000
+  saved figure: exp5_effective_features.png
+  saved figure: exp5_inlier_compression.png
+exp5_feature_dominance finished in 0.7 s
+
+=== Experiment 6: tree invariance check ===
+Dataset: breast_cancer
+Dataset: wine
+Dataset: synthetic
+scaler                     decimal  minmax  robust  zscore
+condition    model                                        
+10% outliers DecisionTree   1.0000  1.0000  1.0000  1.0000
+             KNN            0.7873  0.7986  0.8027  0.8004
+             LogReg-SGD     0.4919  0.4901  0.5066  0.5049
+             MLP            0.5950  0.6351  0.6408  0.6475
+             RandomForest   0.9996  0.9996  1.0000  1.0000
+             SVM-RBF        0.7919  0.7959  0.7959  0.7888
+clean        DecisionTree   0.9996  0.9996  0.9992  0.9996
+             KNN            0.7562  0.7908  0.8043  0.7973
+             LogReg-SGD     0.6977  0.7233  0.7277  0.7182
+             MLP            0.7407  0.7642  0.7523  0.7509
+             RandomForest   0.9997  1.0000  0.9996  1.0000
+             SVM-RBF        0.7693  0.7978  0.8013  0.7987
+  saved figure: exp6_agreement.png
+exp6_tree_invariance finished in 246.3 s
+
+{
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.9.1",
+  "matplotlib": "3.11.2",
+  "cv_repeats": 5,
+  "runtime_seconds": {
+    "exp1_clean_baseline": 131.4,
+    "exp2_outliers": 662.9,
+    "exp3_distribution_shift": 387.4,
+    "exp4_gradient_descent": 6.5,
+    "exp5_feature_dominance": 0.7,
+    "exp6_tree_invariance": 246.3
+  }
+}

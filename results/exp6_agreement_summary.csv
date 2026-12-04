@@ -1,0 +1,49 @@
+condition,model,scaler,mean_agreement,folds_with_any_difference,n_folds
+10% outliers,DecisionTree,decimal,1.0,0,75
+10% outliers,DecisionTree,minmax,1.0,0,75
+10% outliers,DecisionTree,robust,1.0,0,75
+10% outliers,DecisionTree,zscore,1.0,0,75
+10% outliers,KNN,decimal,0.7872863811446019,75,75
+10% outliers,KNN,minmax,0.7985737662740924,75,75
+10% outliers,KNN,robust,0.8027090720902551,75,75
+10% outliers,KNN,zscore,0.8004176537706114,75,75
+10% outliers,LogReg-SGD,decimal,0.49187424362282306,72,75
+10% outliers,LogReg-SGD,minmax,0.49008701054504505,75,75
+10% outliers,LogReg-SGD,robust,0.5065977618579388,75,75
+10% outliers,LogReg-SGD,zscore,0.5048796652397957,75,75
+10% outliers,MLP,decimal,0.5950384865802658,75,75
+10% outliers,MLP,minmax,0.6351036874388527,75,75
+10% outliers,MLP,robust,0.6407678754408144,75,75
+10% outliers,MLP,zscore,0.647514023505174,75,75
+10% outliers,RandomForest,decimal,0.9996190476190476,1,75
+10% outliers,RandomForest,minmax,0.9996190476190476,1,75
+10% outliers,RandomForest,robust,1.0,0,75
+10% outliers,RandomForest,zscore,1.0,0,75
+10% outliers,SVM-RBF,decimal,0.7918746152500228,75,75
+10% outliers,SVM-RBF,minmax,0.7959488564084745,75,75
+10% outliers,SVM-RBF,robust,0.7958799062553138,75,75
+10% outliers,SVM-RBF,zscore,0.7888101438453557,75,75
+clean,DecisionTree,decimal,0.9996296296296298,1,75
+clean,DecisionTree,minmax,0.9996190476190476,1,75
+clean,DecisionTree,robust,0.9992486772486772,2,75
+clean,DecisionTree,zscore,0.9996190476190476,1,75
+clean,KNN,decimal,0.7562023559390117,75,75
+clean,KNN,minmax,0.7908005323042119,75,75
+clean,KNN,robust,0.8043498825727051,75,75
+clean,KNN,zscore,0.7973063943043449,75,75
+clean,LogReg-SGD,decimal,0.6977431932831094,75,75
+clean,LogReg-SGD,minmax,0.7233088665616845,75,75
+clean,LogReg-SGD,robust,0.7277036268153175,75,75
+clean,LogReg-SGD,zscore,0.7182470640711908,75,75
+clean,MLP,decimal,0.7407462116451404,75,75
+clean,MLP,minmax,0.7641656027975544,75,75
+clean,MLP,robust,0.7523237015843444,75,75
+clean,MLP,zscore,0.7508986901866268,75,75
+clean,RandomForest,decimal,0.999749707602339,3,75
+clean,RandomForest,minmax,1.0,0,75
+clean,RandomForest,robust,0.9996296296296298,1,75
+clean,RandomForest,zscore,1.0,0,75
+clean,SVM-RBF,decimal,0.7692527178319446,75,75
+clean,SVM-RBF,minmax,0.797762756941518,75,75
+clean,SVM-RBF,robust,0.8012609887550736,75,75
+clean,SVM-RBF,zscore,0.7986849049861626,75,75

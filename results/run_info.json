@@ -1,0 +1,18 @@
+{
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.9.1",
+  "matplotlib": "3.11.2",
+  "cv_repeats": 5,
+  "runtime_seconds": {
+    "exp1_clean_baseline": 131.4,
+    "exp2_outliers": 662.9,
+    "exp3_distribution_shift": 387.4,
+    "exp4_gradient_descent": 6.5,
+    "exp5_feature_dominance": 0.7,
+    "exp6_tree_invariance": 246.3
+  }
+}
